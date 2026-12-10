@@ -46,8 +46,7 @@ export default function Layout() {
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
-                {isDark ? <Sun size={13} /> : <Moon size={13} />}
-                <span>{isDark ? 'Light' : 'Dark'}</span>
+                {isDark ? <Sun size={15} /> : <Moon size={15} />}
               </button>
             )}
             <div className="avatar">
