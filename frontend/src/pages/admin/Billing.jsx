@@ -200,8 +200,8 @@ export default function Billing() {
               onClick={() => setMobilePanel('products')}
               style={{
                 flex: 1, padding: '9px 12px', borderRadius: 9, border: 'none',
-                background: mobilePanel === 'products' ? '#fff' : 'transparent',
-                color: mobilePanel === 'products' ? 'var(--primary-dark)' : 'var(--text-muted)',
+                background: mobilePanel === 'products' ? 'var(--bg-card)' : 'transparent',
+                color: mobilePanel === 'products' ? 'var(--accent-text)' : 'var(--text-muted)',
                 fontWeight: 700, fontSize: 13, cursor: 'pointer',
                 boxShadow: mobilePanel === 'products' ? '0 2px 8px rgba(0,0,0,0.1)' : 'none',
                 transition: 'all 0.2s'
@@ -213,8 +213,8 @@ export default function Billing() {
               onClick={() => setMobilePanel('cart')}
               style={{
                 flex: 1, padding: '9px 12px', borderRadius: 9, border: 'none',
-                background: mobilePanel === 'cart' ? '#fff' : 'transparent',
-                color: mobilePanel === 'cart' ? 'var(--primary-dark)' : 'var(--text-muted)',
+                background: mobilePanel === 'cart' ? 'var(--bg-card)' : 'transparent',
+                color: mobilePanel === 'cart' ? 'var(--accent-text)' : 'var(--text-muted)',
                 fontWeight: 700, fontSize: 13, cursor: 'pointer',
                 boxShadow: mobilePanel === 'cart' ? '0 2px 8px rgba(0,0,0,0.1)' : 'none',
                 transition: 'all 0.2s',
@@ -236,7 +236,7 @@ export default function Billing() {
               </div>
 
               <div className="card">
-                <div style={{ display:'flex', gap:10, marginBottom:16, borderBottom:'1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ display:'flex', gap:10, marginBottom:16, borderBottom:'1px solid var(--border)' }}>
                   <button
                     onClick={() => setActiveTab('product')}
                     className="tab-btn"
@@ -289,7 +289,7 @@ export default function Billing() {
                           ) : (
                             'Service | Price: '
                           )}
-                          <span style={{ color: 'var(--primary-dark)', fontWeight: 700 }}>₹{activeTab === 'product' ? p.finalPrice : p.mrp}</span>
+                          <span style={{ color: 'var(--accent-text)', fontWeight: 700 }}>₹{activeTab === 'product' ? p.finalPrice : p.mrp}</span>
                           {activeTab === 'service' && ' / unit'}
                         </div>
                       </div>
@@ -325,7 +325,7 @@ export default function Billing() {
                               style={{ width: 50, textAlign: 'center', background: 'var(--bg-card)', border: `1px solid ${item.qty <= 0 ? 'var(--danger)' : 'var(--border)'}`, borderRadius: 7, color: item.qty <= 0 ? 'var(--danger)' : 'var(--text)', padding: '4px', fontSize: 13 }} />
                             <button className="btn btn-secondary btn-sm" style={{ padding: '4px 9px' }} onClick={() => updateQty(item.productId, item.qty + 1)}><Plus size={12} /></button>
                           </div>
-                          <span style={{ color: item.qty <= 0 ? 'var(--danger)' : 'var(--primary-dark)', fontWeight: 700, fontSize: 14 }}>₹{(item.finalPrice * item.qty).toFixed(2)}</span>
+                          <span style={{ color: item.qty <= 0 ? 'var(--danger)' : 'var(--accent-text)', fontWeight: 700, fontSize: 14 }}>₹{(item.finalPrice * item.qty).toFixed(2)}</span>
                         </div>
                         <div style={{ fontSize:10, color:'var(--text-muted)', marginTop:4, textAlign:'right' }}>
                           Unit Price: ₹{item.productType === 'service' ? item.mrp.toFixed(2) : item.finalPrice.toFixed(2)}
@@ -340,7 +340,7 @@ export default function Billing() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--success)', marginBottom: 8 }}>
                       <span>Discount</span><span>- ₹{discount.toFixed(2)}</span>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 18, fontWeight: 800, color: 'var(--primary-dark)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 18, fontWeight: 800, color: 'var(--accent-text)' }}>
                       <span>Grand Total</span><span>₹{grandTotal.toFixed(2)}</span>
                     </div>
                   </div>

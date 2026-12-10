@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
+import { useTheme } from '../context/useTheme'
 import Sidebar from './Sidebar'
-import { Menu } from 'lucide-react'
+import { Menu, Moon, Sun } from 'lucide-react'
 import { business } from '../config/business'
 
 const krishnaImageUrl = 'https://images.pexels.com/photos/36887683/pexels-photo-36887683.jpeg'
@@ -19,9 +20,11 @@ const pageTitles = {
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const { user } = useAuth()
+  const { isDark, toggleDarkMode } = useTheme()
   const location = useLocation()
   const title = pageTitles[location.pathname] || business.initials
   const displayName = user?.name || `${business.initials} Admin`
+  const isAdmin = user?.role?.toLowerCase() === 'admin'
 
   return (
     <div className="app-layout">
@@ -35,12 +38,24 @@ export default function Layout() {
             <h1 className="topbar-title">{title}</h1>
           </div>
           <div className="topbar-user">
+            {isAdmin && (
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                onClick={toggleDarkMode}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              >
+                {isDark ? <Sun size={13} /> : <Moon size={13} />}
+                <span>{isDark ? 'Light' : 'Dark'}</span>
+              </button>
+            )}
             <div className="avatar">
               <img src={user?.dp || krishnaImageUrl} alt={displayName} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
             </div>
             <div className="user-info" style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: 13, fontWeight: 600 }}>{displayName}</span>
-              <span style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'capitalize' }}>{user?.role}</span>
+              <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.75)', textTransform: 'capitalize' }}>{user?.role}</span>
             </div>
           </div>
         </header>

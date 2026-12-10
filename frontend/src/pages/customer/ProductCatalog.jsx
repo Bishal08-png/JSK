@@ -349,7 +349,7 @@ export default function ProductCatalog() {
               display: 'flex', alignItems: 'center', gap: 6,
               background: 'rgba(46,157,200,0.15)', border: '1px solid rgba(46,157,200,0.35)',
               borderRadius: 10, padding: '8px 14px', cursor: 'pointer',
-              color: 'var(--primary-dark)', fontFamily: 'inherit', fontWeight: 600, fontSize: 13
+              color: 'var(--accent-text)', fontFamily: 'inherit', fontWeight: 600, fontSize: 13
             }}
           >
             View Cart <ChevronRight size={14} />

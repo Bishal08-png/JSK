@@ -364,8 +364,8 @@ export default function SalesHistory() {
             <span style={{ whiteSpace: 'nowrap' }}>{fmtTime(b.createdAt)}</span>
             <span style={{ opacity: 0.5 }}>•</span>
             <span style={{
-              background: 'rgba(46,157,200,0.08)',
-              color: 'var(--primary-dark)',
+              background: 'rgba(46,157,200,0.12)',
+              color: 'var(--accent-text)',
               padding: '1px 7px',
               borderRadius: 6,
               fontSize: 11,
@@ -559,7 +559,7 @@ export default function SalesHistory() {
                     display: 'flex', alignItems: 'center', gap: 8,
                     padding: '10px 18px', borderRadius: 10, border: '1px solid var(--primary)',
                     cursor: 'pointer', fontSize: 13, fontWeight: 700,
-                    background: 'rgba(46,157,200,0.1)', color: 'var(--primary-dark)',
+                    background: 'rgba(46,157,200,0.1)', color: 'var(--accent-text)',
                     transition: 'all 0.2s',
                   }}
                 >
@@ -572,7 +572,7 @@ export default function SalesHistory() {
                     display: 'flex', alignItems: 'center', gap: 8,
                     padding: '10px 18px', borderRadius: 10, border: '1px solid #10b981',
                     cursor: savingReport ? 'not-allowed' : 'pointer', fontSize: 13, fontWeight: 700,
-                    background: 'rgba(16,185,129,0.1)', color: '#059669',
+                    background: 'rgba(16,185,129,0.1)', color: 'var(--success)',
                     transition: 'all 0.2s',
                   }}
                 >

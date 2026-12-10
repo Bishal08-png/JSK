@@ -25,7 +25,7 @@ export default function WelcomeScreen() {
     <div className="welcome-screen">
       <div style={{ position: 'absolute', top: 20, left: '50%', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: 10 }}>
         <div style={{ width: 36, height: 36, borderRadius: 9, background: 'linear-gradient(135deg, var(--primary-dark), var(--primary-light))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 14, color: '#fff' }}>{business.initials}</div>
-        <span style={{ fontWeight: 800, fontSize: 20, letterSpacing: 1, color: 'var(--primary-dark)' }}>{business.initials}</span>
+        <span style={{ fontWeight: 800, fontSize: 20, letterSpacing: 1, color: 'var(--accent-text)' }}>{business.initials}</span>
       </div>
 
       <div className="welcome-image-wrap">

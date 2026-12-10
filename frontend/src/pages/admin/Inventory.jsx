@@ -97,7 +97,7 @@ export default function Inventory() {
       </div>
 
       {/* Tabs */}
-      <div style={{ display:'flex', gap:10, marginBottom:24, borderBottom:'1px solid rgba(255,255,255,0.05)', paddingBottom:0 }}>
+      <div style={{ display:'flex', gap:10, marginBottom:24, borderBottom:'1px solid var(--border)', paddingBottom:0 }}>
         <button 
           onClick={() => { setActiveTab('product'); setShowForm(false); setEditId(null); }}
           style={{ 

@@ -95,7 +95,7 @@ export default function Dashboard() {
                         <td style={{ color: 'var(--text-muted)', fontSize: 12, maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {b.items.map(i => i.productName).join(', ')}
                         </td>
-                        <td style={{ fontWeight: 800, color: 'var(--primary-dark)' }}>{fmt(b.grandTotal)}</td>
+                        <td style={{ fontWeight: 800, color: 'var(--accent-text)' }}>{fmt(b.grandTotal)}</td>
                         <td style={{ color: 'var(--text-muted)', fontSize: 12, whiteSpace: 'nowrap' }}>
                           {fmtDate(b.createdAt)}<br />{fmtTime(b.createdAt)}
                         </td>
@@ -126,7 +126,7 @@ export default function Dashboard() {
                     </div>
                     {/* Right */}
                     <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontWeight: 800, fontSize: 15, color: 'var(--primary-dark)' }}>{fmt(b.grandTotal)}</div>
+                      <div style={{ fontWeight: 800, fontSize: 15, color: 'var(--accent-text)' }}>{fmt(b.grandTotal)}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{fmtTime(b.createdAt)}</div>
                     </div>
                   </div>

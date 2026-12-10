@@ -74,7 +74,7 @@ export default function Sidebar({ open, setOpen }) {
             </div>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600 }}>{displayName}</div>
-              <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'capitalize' }}>{user?.role}</div>
+              <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.75)', textTransform: 'capitalize' }}>{user?.role}</div>
             </div>
           </div>
           <button className="nav-item" onClick={handleLogout} style={{ color: '#f87171', width: '100%' }}>
