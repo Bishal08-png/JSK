@@ -31,7 +31,7 @@ export default function Layout() {
       <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
       <main className="main-content">
         <header className="topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
             <button className="hamburger" onClick={() => setSidebarOpen(true)}>
               <Menu size={22} />
             </button>
@@ -52,7 +52,7 @@ export default function Layout() {
             <div className="avatar">
               <img src={user?.dp || krishnaImageUrl} alt={displayName} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
             </div>
-            <div className="user-info" style={{ display: 'flex', flexDirection: 'column' }}>
+            <div className="user-info">
               <span style={{ fontSize: 13, fontWeight: 600 }}>{displayName}</span>
               <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.75)', textTransform: 'capitalize' }}>{user?.role}</span>
             </div>

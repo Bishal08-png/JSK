@@ -86,44 +86,34 @@ export default function Inventory() {
 
   return (
     <div>
-      <div className="page-header-row" style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:24, flexWrap:'wrap', gap:12 }}>
+      <div className="page-header-row inventory-header-row" style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:24, flexWrap:'wrap', gap:12 }}>
         <div>
           <h2 style={{ fontSize:22, fontWeight:800 }}>Inventory Management</h2>
           <p style={{ color:'var(--text-muted)', fontSize:13 }}>Manage your products and services</p>
         </div>
-        <button className="btn btn-primary" onClick={() => { setForm(emptyForm); setEditId(null); setShowForm(s => !s) }}>
+        <button className="btn btn-primary inventory-add-btn" onClick={() => { setForm(emptyForm); setEditId(null); setShowForm(s => !s) }}>
           <Plus size={16} /> {showForm ? 'Cancel' : `Add ${activeTab === 'product' ? 'Product' : 'Service'}`}
         </button>
       </div>
 
       {/* Tabs */}
-      <div style={{ display:'flex', gap:10, marginBottom:24, borderBottom:'1px solid var(--border)', paddingBottom:0 }}>
+      <div className="inventory-tabs">
         <button 
+          className="inventory-tab-btn"
           onClick={() => { setActiveTab('product'); setShowForm(false); setEditId(null); }}
           style={{ 
-            padding:'10px 20px', 
-            background:'none', 
-            border:'none', 
             color: activeTab === 'product' ? 'var(--accent)' : 'var(--text-muted)',
-            fontWeight: 600,
-            cursor:'pointer',
             borderBottom: activeTab === 'product' ? '2px solid var(--accent)' : '2px solid transparent',
-            transition: 'all 0.3s'
           }}
         >
           📦 Physical Products
         </button>
         <button 
+          className="inventory-tab-btn"
           onClick={() => { setActiveTab('service'); setShowForm(false); setEditId(null); }}
           style={{ 
-            padding:'10px 20px', 
-            background:'none', 
-            border:'none', 
             color: activeTab === 'service' ? 'var(--accent)' : 'var(--text-muted)',
-            fontWeight: 600,
-            cursor:'pointer',
             borderBottom: activeTab === 'service' ? '2px solid var(--accent)' : '2px solid transparent',
-            transition: 'all 0.3s'
           }}
         >
           ⚡ Shop Services
@@ -175,7 +165,7 @@ export default function Inventory() {
               </div>
             )}
 
-            <div style={{ display:'flex', gap:10 }}>
+            <div className="inventory-form-actions" style={{ display:'flex', gap:10 }}>
               <button className="btn btn-primary" type="submit" disabled={loading}>
                 {loading ? 'Saving...' : editId ? `Update ${activeTab === 'product' ? 'Product' : 'Service'}` : `Add ${activeTab === 'product' ? 'Product' : 'Service'}`}
               </button>
@@ -188,13 +178,13 @@ export default function Inventory() {
       )}
 
       <div className="card">
-        <div style={{ marginBottom:16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <div className="search-bar" style={{ flex: '1 1 200px', maxWidth: '300px' }}>
+        <div className="inventory-toolbar">
+          <div className="search-bar inventory-search">
             <Search size={16} />
             <input className="form-control" placeholder={`Search ${activeTab}s...`} value={search} onChange={e => setSearch(e.target.value)} style={{ paddingLeft:38 }} />
           </div>
           {activeTab === 'product' && (
-            <button className="btn btn-secondary btn-sm" onClick={() => setShowBuyingPrice(!showBuyingPrice)}>
+            <button className="btn btn-secondary btn-sm inventory-buying-btn" onClick={() => setShowBuyingPrice(!showBuyingPrice)}>
               {showBuyingPrice ? <EyeOff size={16} /> : <Eye size={16} />}
               {showBuyingPrice ? 'Hide Buying Price' : 'Show Buying Price'}
             </button>
@@ -206,46 +196,96 @@ export default function Inventory() {
             {search ? `No ${activeTab}s found.` : `No ${activeTab}s added yet. Click "Add ${activeTab === 'product' ? 'Product' : 'Service'}" to get started.`}
           </p>
         ) : (
-          <div className="table-wrap">
-            <table>
-              <thead>
-                {activeTab === 'product' ? (
-                  <tr><th>Product Name</th><th>Qty</th><th>MRP</th><th>Discount</th>{showBuyingPrice && <th>Buying Price</th>}<th>Final Price</th><th>Date Added</th><th>Actions</th></tr>
-                ) : (
-                  <tr><th>Service Name</th><th>Price per Unit</th><th>Date Added</th><th>Actions</th></tr>
-                )}
-              </thead>
-              <tbody>
-                {filtered.map(p => (
-                  <tr key={p._id}>
-                    <td style={{ fontWeight:600 }}>{p.name}</td>
+          <>
+            <div className="table-wrap inventory-table-desktop">
+              <table>
+                <thead>
+                  {activeTab === 'product' ? (
+                    <tr><th>Product Name</th><th>Qty</th><th>MRP</th><th>Discount</th>{showBuyingPrice && <th>Buying Price</th>}<th>Final Price</th><th>Date Added</th><th>Actions</th></tr>
+                  ) : (
+                    <tr><th>Service Name</th><th>Price per Unit</th><th>Date Added</th><th>Actions</th></tr>
+                  )}
+                </thead>
+                <tbody>
+                  {filtered.map(p => (
+                    <tr key={p._id}>
+                      <td style={{ fontWeight:600 }}>{p.name}</td>
+                      {activeTab === 'product' ? (
+                        <>
+                          <td>
+                            <span className={`badge ${p.quantity === 0 ? 'badge-danger' : p.quantity < 10 ? 'badge-warning' : 'badge-success'}`}>
+                              {p.quantity}
+                            </span>
+                          </td>
+                          <td style={{ color:'var(--text-muted)', textDecoration:'line-through' }}>{fmt(p.mrp)}</td>
+                          <td><span className="badge badge-warning">{p.discountPercent}% OFF</span></td>
+                          {showBuyingPrice && <td style={{ color:'var(--text-muted)' }}>{fmt(p.buyingPrice || 0)}</td>}
+                          <td style={{ color:'var(--accent)', fontWeight:700 }}>{fmt(p.finalPrice)}</td>
+                        </>
+                      ) : (
+                        <td style={{ color:'var(--accent)', fontWeight:700 }}>{fmt(p.mrp)}</td>
+                      )}
+                      <td style={{ color:'var(--text-muted)', fontSize:12 }}>{dateStr(p.dateAdded)}</td>
+                      <td>
+                        <div style={{ display:'flex', gap:6 }}>
+                          <button className="btn btn-secondary btn-sm" onClick={() => handleEdit(p)} title="Edit"><Pencil size={13} /></button>
+                          <button className="btn btn-danger btn-sm" onClick={() => handleDelete(p._id)} title="Delete"><Trash2 size={13} /></button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="inventory-cards-mobile">
+              {filtered.map(p => (
+                <div key={p._id} className="inventory-mobile-card">
+                  <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:10 }}>
+                    <div style={{ fontWeight:700, fontSize:15, color:'var(--text)', wordBreak:'break-word', flex:1 }}>
+                      {p.name}
+                    </div>
                     {activeTab === 'product' ? (
-                      <>
-                        <td>
-                          <span className={`badge ${p.quantity === 0 ? 'badge-danger' : p.quantity < 10 ? 'badge-warning' : 'badge-success'}`}>
-                            {p.quantity}
-                          </span>
-                        </td>
-                        <td style={{ color:'var(--text-muted)', textDecoration:'line-through' }}>{fmt(p.mrp)}</td>
-                        <td><span className="badge badge-warning">{p.discountPercent}% OFF</span></td>
-                        {showBuyingPrice && <td style={{ color:'var(--text-muted)' }}>{fmt(p.buyingPrice || 0)}</td>}
-                        <td style={{ color:'var(--accent)', fontWeight:700 }}>{fmt(p.finalPrice)}</td>
-                      </>
+                      <span className={`badge ${p.quantity === 0 ? 'badge-danger' : p.quantity < 10 ? 'badge-warning' : 'badge-success'}`} style={{ flexShrink:0 }}>
+                        {p.quantity === 0 ? 'Out of Stock' : `Qty: ${p.quantity}`}
+                      </span>
                     ) : (
-                      <td style={{ color:'var(--accent)', fontWeight:700 }}>{fmt(p.mrp)}</td>
+                      <span className="badge badge-purple" style={{ flexShrink:0 }}>Service</span>
                     )}
-                    <td style={{ color:'var(--text-muted)', fontSize:12 }}>{dateStr(p.dateAdded)}</td>
-                    <td>
-                      <div style={{ display:'flex', gap:6 }}>
-                        <button className="btn btn-secondary btn-sm" onClick={() => handleEdit(p)} title="Edit"><Pencil size={13} /></button>
-                        <button className="btn btn-danger btn-sm" onClick={() => handleDelete(p._id)} title="Delete"><Trash2 size={13} /></button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                  </div>
+
+                  {activeTab === 'product' ? (
+                    <div style={{ display:'flex', alignItems:'center', flexWrap:'wrap', gap:8 }}>
+                      <span style={{ color:'var(--accent)', fontWeight:800, fontSize:16 }}>{fmt(p.finalPrice)}</span>
+                      <span style={{ color:'var(--text-muted)', textDecoration:'line-through', fontSize:13 }}>{fmt(p.mrp)}</span>
+                      <span className="badge badge-warning">{p.discountPercent}% OFF</span>
+                      {showBuyingPrice && (
+                        <span style={{ color:'var(--text-muted)', fontSize:12, marginLeft:'auto' }}>
+                          Buy: {fmt(p.buyingPrice || 0)}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <div style={{ color:'var(--accent)', fontWeight:800, fontSize:16 }}>
+                      {fmt(p.mrp)} <span style={{ fontSize:12, fontWeight:500, color:'var(--text-muted)' }}>/ unit</span>
+                    </div>
+                  )}
+
+                  <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', gap:8, paddingTop:8, borderTop:'1px solid var(--border)' }}>
+                    <span style={{ color:'var(--text-muted)', fontSize:12 }}>Added {dateStr(p.dateAdded)}</span>
+                    <div style={{ display:'flex', gap:8 }}>
+                      <button className="btn btn-secondary btn-sm" onClick={() => handleEdit(p)} title="Edit">
+                        <Pencil size={13} /> Edit
+                      </button>
+                      <button className="btn btn-danger btn-sm" onClick={() => handleDelete(p._id)} title="Delete">
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </div>

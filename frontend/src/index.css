@@ -111,6 +111,7 @@ body {
   background-size: 180px 180px;
   color: var(--text);
   min-height: 100vh;
+  overflow-x: clip;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -207,7 +208,7 @@ body {
 .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
 .sidebar-footer { padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; }
 
-.main-content { margin-left: 240px; flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
+.main-content { margin-left: 240px; flex: 1; min-width: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .topbar {
   height: 64px;
   background: rgba(46,157,200,0.92);
@@ -251,6 +252,7 @@ body {
 }
 .topbar-title { font-size: 18px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px; }
 .topbar-user { display: flex; align-items: center; gap: 10px; color: #fff; flex-shrink: 0; }
+.topbar-user .user-info { display: flex; flex-direction: column; }
 .avatar {
   width: 36px; height: 36px; border-radius: 50%;
   background: rgba(255,255,255,0.25);
@@ -260,7 +262,7 @@ body {
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hamburger { display: none; background: none; border: none; color: #fff; cursor: pointer; flex-shrink: 0; padding: 4px; }
-.page-content { padding: 28px 24px; flex: 1; }
+.page-content { padding: 28px 24px; flex: 1; min-width: 0; }
 .app-footer {
   border-top: 1px solid var(--border);
   background: rgba(46,157,200,0.08);
@@ -497,21 +499,67 @@ tr:hover td { background: rgba(46,157,200,0.06); }
 .dash-table-desktop { display: block; }   /* shown on desktop */
 .dash-cards-mobile  { display: none; }    /* shown on mobile  */
 
+/* ─── Inventory: responsive layout ─── */
+.inventory-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+  overflow-x: auto;
+}
+.inventory-tab-btn {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s;
+}
+.inventory-toolbar {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.inventory-search {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+.inventory-table-desktop { display: block; }
+.inventory-cards-mobile  { display: none; }
+.inventory-mobile-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 /* ─── Responsive: Tablet ≤ 900px ─── */
 @media (max-width: 900px) {
   .sidebar { transform: translateX(-100%); }
   .sidebar.open { transform: translateX(0); }
   .sidebar-overlay.open { display: block; }
-  .main-content { margin-left: 0; }
+  .main-content { margin-left: 0; width: 100%; }
   .hamburger { display: flex; }
   .sidebar-close-btn { display: flex; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .pos-grid { grid-template-columns: 1fr; }
 
-  /* Dashboard: switch to card list on mobile and tablet */
-  .dash-table-desktop { display: none !important; }
-  .dash-cards-mobile  { display: block !important; }
+  /* Dashboard & Inventory: switch to card list on mobile and tablet */
+  .dash-table-desktop,
+  .inventory-table-desktop { display: none !important; }
+  .dash-cards-mobile,
+  .inventory-cards-mobile  { display: flex !important; flex-direction: column; gap: 10px; }
 }
 
 /* ─── Responsive: Mobile ≤ 600px ─── */
@@ -593,6 +641,17 @@ tr:hover td { background: rgba(46,157,200,0.06); }
   /* Dashboard: switch to card list on mobile */
   .dash-table-desktop { display: none; }
   .dash-cards-mobile  { display: block; }
+
+  /* Inventory: mobile spacing & full-width controls */
+  .inventory-header-row { gap: 10px !important; margin-bottom: 16px !important; }
+  .inventory-add-btn { width: 100%; }
+  .inventory-tabs { gap: 4px; margin-bottom: 16px; }
+  .inventory-tab-btn { flex: 1; padding: 10px 8px; font-size: 13px; text-align: center; }
+  .inventory-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .inventory-search { flex: 1 1 auto; max-width: 100%; width: 100%; }
+  .inventory-buying-btn { width: 100%; justify-content: center; }
+  .inventory-form-actions { flex-direction: column; }
+  .inventory-form-actions .btn { width: 100%; }
 }
 
 /* ─── Responsive: Small phones ≤ 400px ─── */
